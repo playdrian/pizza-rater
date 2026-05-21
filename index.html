@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pizza Rater</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero-panel" aria-label="Pizza rater overview">
+        <img
+          class="hero-image"
+          src="assets/pizza-rating-table.png"
+          alt="Pizza slices, ingredients, and rating cards on a table"
+        />
+        <div class="hero-content">
+          <p class="eyebrow">slice-by-slice scoring</p>
+          <h1>Pizza Rater</h1>
+          <p class="hero-copy">
+            Score every pie by crust, sauce, cheese, toppings, value, and vibe.
+          </p>
+          <div class="hero-stats" aria-label="Rating summary">
+            <span><strong id="stat-count">0</strong> rated</span>
+            <span><strong id="stat-average">0.0</strong> avg</span>
+            <span><strong id="stat-best">None</strong> best</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Pizza rating workspace">
+        <form class="rating-form" id="rating-form">
+          <div class="form-header">
+            <div class="section-heading">
+              <p class="eyebrow">new tasting</p>
+              <h2>Rate a pizza</h2>
+            </div>
+            <div class="live-score" aria-live="polite">
+              <strong id="live-score">8.0</strong>
+              <span id="live-verdict">Great slice</span>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>Pizza name</span>
+            <input
+              id="pizza-name"
+              name="name"
+              type="text"
+              placeholder="Margherita from Tony's"
+              autocomplete="off"
+              required
+            />
+          </label>
+
+          <label class="field">
+            <span>Style</span>
+            <select id="pizza-style" name="style">
+              <option>Neapolitan</option>
+              <option>New York</option>
+              <option>Detroit</option>
+              <option>Chicago</option>
+              <option>Sicilian</option>
+              <option>Roman</option>
+              <option>Grandma</option>
+              <option>Other</option>
+            </select>
+          </label>
+
+          <div class="score-grid" aria-label="Score categories">
+            <label class="slider-field">
+              <span>Crust <output id="crust-output">8</output></span>
+              <input id="crust" name="crust" type="range" min="1" max="10" value="8" />
+            </label>
+            <label class="slider-field">
+              <span>Sauce <output id="sauce-output">8</output></span>
+              <input id="sauce" name="sauce" type="range" min="1" max="10" value="8" />
+            </label>
+            <label class="slider-field">
+              <span>Cheese <output id="cheese-output">8</output></span>
+              <input id="cheese" name="cheese" type="range" min="1" max="10" value="8" />
+            </label>
+            <label class="slider-field">
+              <span>Toppings <output id="toppings-output">8</output></span>
+              <input id="toppings" name="toppings" type="range" min="1" max="10" value="8" />
+            </label>
+            <label class="slider-field">
+              <span>Value <output id="value-output">8</output></span>
+              <input id="value" name="value" type="range" min="1" max="10" value="8" />
+            </label>
+            <label class="slider-field">
+              <span>Vibe <output id="vibe-output">8</output></span>
+              <input id="vibe" name="vibe" type="range" min="1" max="10" value="8" />
+            </label>
+          </div>
+
+          <div class="flavor-profile" aria-label="Live flavor profile">
+            <div>
+              <span>Balance</span>
+              <strong id="balance-score">Even keel</strong>
+            </div>
+            <div>
+              <span>Signature</span>
+              <strong id="signature-score">Crust-forward</strong>
+            </div>
+          </div>
+
+          <fieldset class="toggle-group">
+            <legend>Standout traits</legend>
+            <label><input type="checkbox" name="traits" value="Crispy" /> Crispy</label>
+            <label><input type="checkbox" name="traits" value="Saucy" /> Saucy</label>
+            <label><input type="checkbox" name="traits" value="Cheesy" /> Cheesy</label>
+            <label><input type="checkbox" name="traits" value="Spicy" /> Spicy</label>
+          </fieldset>
+
+          <label class="field">
+            <span>Tasting notes</span>
+            <textarea
+              id="pizza-notes"
+              name="notes"
+              rows="4"
+              placeholder="Great leopard spotting, bright sauce, needed more basil..."
+            ></textarea>
+          </label>
+
+          <button class="primary-action" type="submit">
+            <span aria-hidden="true">★</span>
+            Save rating
+          </button>
+        </form>
+
+        <section class="ratings-panel" aria-label="Saved pizza ratings">
+          <div class="panel-toolbar">
+            <div class="section-heading">
+              <p class="eyebrow">leaderboard</p>
+              <h2>Saved ratings</h2>
+            </div>
+            <div class="toolbar-actions">
+              <select id="sort-mode" aria-label="Sort ratings">
+                <option value="score">Top score</option>
+                <option value="recent">Most recent</option>
+                <option value="name">Name</option>
+              </select>
+              <button class="ghost-action" id="clear-all" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div class="empty-state" id="empty-state">
+            <span aria-hidden="true">Slice one</span>
+            <p>No pizzas rated yet. Your first contender is waiting.</p>
+          </div>
+
+          <ol class="ratings-list" id="ratings-list"></ol>
+        </section>
+      </section>
+    </main>
+
+    <template id="rating-template">
+      <li class="rating-card">
+          <div class="score-badge">
+            <strong data-score></strong>
+            <span>/10</span>
+          </div>
+          <div class="rating-details">
+          <span class="rank-label" data-rank></span>
+          <div class="rating-title-row">
+            <div>
+              <h3 data-name></h3>
+              <p data-meta></p>
+            </div>
+            <button class="icon-button" type="button" data-delete aria-label="Delete rating">×</button>
+          </div>
+          <div class="score-bars" data-bars></div>
+          <div class="trait-list" data-traits></div>
+          <p class="verdict" data-verdict></p>
+          <p class="notes" data-notes></p>
+        </div>
+      </li>
+    </template>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
